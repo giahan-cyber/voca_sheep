@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Voca Sheep - 메인 메뉴</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #dbeafe;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .sky {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      width: 220px;
+      height: 80px;
+      border-radius: 40px;
+      opacity: 0.96;
+      box-shadow:
+        -45px 7px 0 #ffffff,
+        45px 12px 0 #ffffff,
+        0 18px 0 #ffffff;
+      z-index: 0;
+    }
+
+    .cloud-1 { top: 6%;  left: 5%;   transform: scale(1.1); }
+    .cloud-2 { top: 6%;  right: 5%;  transform: scale(1.1); }
+    .cloud-3 { top: 20%; right: 2%;  transform: scale(0.8); opacity: 0.9; }
+    .cloud-4 { top: 26%; left:  3%;  transform: scale(0.8); opacity: 0.9; }
+    .cloud-5 { bottom: 16%; right: 3%; transform: scale(0.9); opacity: 0.9; }
+    .cloud-6 { bottom: -14%; left: -15%; transform: scale(1.6); }
+    .cloud-7 { bottom: -14%; right: -15%; transform: scale(1.6); }
+
+    /* 🔵 MÀN HÌNH CHỮ NHẬT NGANG 16:9 */
+    .game-screen {
+      position: relative;
+      width: min(960px, 95vw);
+      aspect-ratio: 16 / 9;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+      background: linear-gradient(#bfe9ff, #fdf6e3);
+      color: #7b5b3b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .menu-wrapper {
+      width: 94%;
+      height: 86%;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      column-gap: 24px;
+      align-items: center;
+    }
+
+    .sheep-area {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .sheep-cloud {
+      width: 80%;
+      max-width: 320px;
+      aspect-ratio: 4 / 3;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .sheep-cloud::before {
+      content: "";
+      position: absolute;
+      inset: 25% 4% 6% 4%;
+      background: #ffffff;
+      border-radius: 50% 55% 60% 50%;
+      box-shadow:
+        -40px 10px 0 #ffffff,
+        40px 15px 0 #ffffff,
+        0 25px 0 #ffffff;
+      opacity: 0.9;
+    }
+
+    .sheep-cloud img {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .game-title {
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 6px;
+      margin-bottom: 6px;
+      color: #55a3d6;
+      text-shadow: 0 3px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .game-subtitle {
+      font-size: 14px;
+      color: #94714f;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .menu-area {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: stretch;
+    }
+
+    .menu-button {
+      display: block;
+      width: 100%;
+      padding: 12px 18px;
+      margin: 6px 0;
+      border-radius: 14px;
+      border: 3px solid #cfae7b;
+      background: #fff6d9;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      color: #7b5b3b;
+      cursor: pointer;
+      transition:
+        transform 0.08s ease-out,
+        box-shadow 0.08s ease-out,
+        background 0.08s ease-out;
+      box-shadow: 0 4px 0 #cfae7b;
+    }
+
+    .menu-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 #cfae7b;
+      background: #fff1c0;
+    }
+
+    .menu-button:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #cfae7b;
+      background: #ffe8a1;
+    }
+
+    .menu-button.locked {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: 0 2px 0 #cfae7b;
+    }
+
+    /* 🔥 CONTINUE OVERLAY */
+    .continue-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .continue-overlay.hidden {
+      display: none;
+    }
+
+    .continue-card {
+      width: 90%;
+      max-width: 380px;
+      background: #fffaf0;
+      border-radius: 24px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+      text-align: center;
+    }
+
+    .continue-card h2 {
+      margin-bottom: 6px;
+      font-size: 20px;
+      color: #7b5b3b;
+    }
+
+    .continue-card p {
+      font-size: 14px;
+      color: #6b7280;
+      margin-bottom: 10px;
+    }
+
+    .continue-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .small-btn {
+      padding: 7px 8px;
+      border-radius: 12px;
+      border: 2px solid #cfae7b;
+      background: #fff6d9;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7b5b3b;
+      cursor: pointer;
+    }
+
+    .small-btn.secondary {
+      width: 100%;
+      margin-top: 4px;
+      border-color: #d1d5db;
+      background: #f9fafb;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+
+    <div class="game-screen">
+      <div class="menu-wrapper">
+        <div class="sheep-area">
+          <div class="sheep-cloud">
+            <img src="sheep.png" alt="Sheep" />
+          </div>
+          <div class="game-title">VOCA SHEEP</div>
+          <div class="game-subtitle">
+            양과 함께 영어 단어를 배우고,<br />
+            게임을 클리어한 후 복습장도 열어 보세요!
+          </div>
+        </div>
+
+        <div class="menu-area">
+          <button id="start-btn" class="menu-button">시작하기</button>
+          <button id="continue-btn" class="menu-button">이어하기</button>
+          <button id="review-btn" class="menu-button">복습장</button>
+          <!-- ❌ 삭제: 설정 버튼 -->
+          <button id="exit-btn" class="menu-button">나가기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🔥 CONTINUE POPUP -->
+  <div id="continue-overlay" class="continue-overlay hidden">
+    <div class="continue-card">
+      <h2>이어하기</h2>
+      <p>복습하고 싶은 레벨을 선택하세요.</p>
+      <div class="continue-grid">
+        <button id="cont-lv1" class="small-btn">Level 1</button>
+        <button id="cont-lv2" class="small-btn">Level 2</button>
+        <button id="cont-lv3" class="small-btn">Level 3</button>
+        <button id="cont-quiz" class="small-btn">Quiz</button>
+      </div>
+      <button id="cont-close" class="small-btn secondary">닫기</button>
+    </div>
+  </div>
+
+  <script>
+    const startBtn = document.getElementById("start-btn");
+    const continueBtn = document.getElementById("continue-btn");
+    const reviewBtn = document.getElementById("review-btn");
+    const exitBtn = document.getElementById("exit-btn");
+
+    const contOverlay = document.getElementById("continue-overlay");
+    const contLv1Btn = document.getElementById("cont-lv1");
+    const contLv2Btn = document.getElementById("cont-lv2");
+    const contLv3Btn = document.getElementById("cont-lv3");
+    const contQuizBtn = document.getElementById("cont-quiz");
+    const contCloseBtn = document.getElementById("cont-close");
+
+    const cleared = localStorage.getItem("sheepGameCleared") === "true";
+
+    // 🔹 Start = chơi mới từ Level 1
+    startBtn.addEventListener("click", () => {
+      window.location.href = "../gameplay/gameplay.html";
+    });
+
+    // 🔹 Review: chỉ khi clear game
+    if (!cleared) {
+      reviewBtn.classList.add("locked");
+      reviewBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("아직 열 수 없어요! 세 레벨을 모두 클리어해야 해요 🐑");
+      });
+    } else {
+      reviewBtn.addEventListener("click", () => {
+        window.location.href = "../menu/review.html";
+      });
+    }
+
+    // 🔹 Continue
+    if (!cleared) {
+      continueBtn.classList.add("locked");
+      continueBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        alert("아직 열 수 없어요! 세 레벨을 먼저 모두 클리어해 주세요 🐑");
+      });
+    } else {
+      continueBtn.addEventListener("click", () => {
+        contOverlay.classList.remove("hidden");
+      });
+
+      contCloseBtn.addEventListener("click", () => {
+        contOverlay.classList.add("hidden");
+      });
+
+      contLv1Btn.addEventListener("click", () => {
+        window.location.href = "../gameplay/gameplay.html?mode=review&level=1";
+      });
+      contLv2Btn.addEventListener("click", () => {
+        window.location.href = "../gameplay/gameplay.html?mode=review&level=2";
+      });
+      contLv3Btn.addEventListener("click", () => {
+        window.location.href = "../gameplay/gameplay.html?mode=review&level=3";
+      });
+      contQuizBtn.addEventListener("click", () => {
+        window.location.href = "../gameplay/gameplay.html?mode=quiz";
+      });
+    }
+
+    // 🔹 Exit: thử đóng tab
+    exitBtn.addEventListener("click", () => {
+      const ok = confirm("게임을 종료할까요?");
+      if (!ok) return;
+
+      // Cách phổ biến nhất: một số trình duyệt có thể chặn, nhưng mình thử:
+      window.open('', '_self'); // đổi tab hiện tại thành "cửa sổ do script mở"
+      window.close();
+    });
+  </script>
+</body>
+</html>

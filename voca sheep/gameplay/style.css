@@ -1,0 +1,347 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #dbeafe;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  overflow: hidden;
+}
+
+/* KHUNG GAME 16:9 */
+.game-container {
+  position: relative;
+  width: min(960px, 95vw);
+  aspect-ratio: 16 / 9;
+  border-radius: 32px;
+  overflow: hidden;
+  background: linear-gradient(#bfe9ff, #fdf6e3);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== THANH TRẠNG THÁI ===== */
+.status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.8);
+}
+
+/* 🔹 Nút Home = icon ngôi nhà */
+.home-btn {
+  margin-left: auto;          /* đẩy qua phải */
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: #fee2e2;
+  color: #b91c1c;
+  font-size: 20px;            /* icon to hơn xíu */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  padding: 0;
+}
+
+.home-btn:hover {
+  background: #fecaca;
+}
+
+.home-btn:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+}
+
+.status-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: #4b5563;
+}
+
+.message-pill {
+  flex: 1;
+  text-align: center;
+}
+
+/* ===== PHẦN SCENE: MÂY + CỪU ===== */
+.scene {
+  position: relative;
+  flex: 1.1;
+  overflow: hidden;
+  transition: background 0.6s ease;
+}
+
+/* Level 1 – tầng mây cao, trời rất sáng */
+.scene-level-1 {
+  background: linear-gradient(#bfe9ff, #e0f2fe);
+}
+
+/* Level 2 – tầng máy bay (trời hơi đậm hơn, gần đường bay) */
+.scene-level-2 {
+  background: linear-gradient(#7ec3ff, #e0f7ff);
+}
+
+/* Level 3 – tầng chim bay (gần mặt đất hơn, pha chút vàng) */
+.scene-level-3 {
+  background: linear-gradient(#90cdf4, #fef9c3);
+}
+
+/* Lớp chứa mây */
+#clouds-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* không che click */
+}
+
+/* Layer hiệu ứng (máy bay / chim) */
+.fx-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* ✈️ Máy bay */
+.plane {
+  position: absolute;
+  font-size: 34px;
+  opacity: 0.9;
+  filter: drop-shadow(0 3px 2px rgba(0,0,0,0.25));
+  animation: plane-fly 16s linear infinite;
+}
+
+.plane-1 {
+  top: 38%;
+  left: -20%;
+}
+
+.plane-2 {
+  top: 60%;
+  left: -30%;
+  animation-duration: 20s;
+  animation-delay: 3s;
+}
+
+/* 🐦 Chim */
+.bird {
+  position: absolute;
+  font-size: 26px;
+  opacity: 0.95;
+  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25));
+  animation: bird-fly 14s linear infinite;
+}
+
+.bird-1 {
+  top: 32%;
+  left: -25%;
+}
+
+.bird-2 {
+  top: 50%;
+  left: -35%;
+  animation-duration: 18s;
+  animation-delay: 2s;
+}
+
+/* Animation: bay ngang + hơi lượn lên xuống */
+@keyframes plane-fly {
+  0%   { transform: translateX(0) translateY(0); }
+  50%  { transform: translateX(80%) translateY(-6px); }
+  100% { transform: translateX(140%) translateY(0); }
+}
+
+@keyframes bird-fly {
+  0%   { transform: translateX(0) translateY(0); }
+  25%  { transform: translateX(40%) translateY(-8px); }
+  50%  { transform: translateX(80%) translateY(0); }
+  75%  { transform: translateX(110%) translateY(-6px); }
+  100% { transform: translateX(140%) translateY(0); }
+}
+
+/* Hình mây kiểu Mario */
+.scene-cloud {
+  position: absolute;
+  width: 180px;
+  height: 60px;
+  background: #ffffff;
+  border-radius: 40px;
+  box-shadow:
+    -40px 8px 0 #ffffff,
+    40px 10px 0 #ffffff,
+    0 16px 0 #ffffff;
+  opacity: 0.95;
+}
+
+/* vị trí từng đám mây */
+.sc1 { top: 8%;  left: 10%;  transform: scale(1); }
+.sc2 { top: 12%; right: 8%;  transform: scale(0.9); }
+.sc3 { top: 30%; left: 25%; transform: scale(0.8); }
+.sc4 { top: 36%; right: 22%; transform: scale(0.8); }
+.sc5 { top: 52%; left: 40%; transform: scale(0.85); }
+
+/* Cừu (giữ như anh chỉ lúc trước) */
+#sheep-layer {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  transition: top 0.35s ease-out, left 0.35s ease-out;
+  z-index: 2; /* 🐑 ở trên mây */
+}
+
+#sheep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 110px;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Thang nằm trên cùng */
+#ladder {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  z-index: 3;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ===== VÙNG CÂU HỎI ===== */
+#game-area {
+  flex: 1;
+  padding: 10px 16px 14px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(#e0f7fa, #fdf6e3);
+}
+
+#question-card {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 18px;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+#question-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 4px;
+}
+
+#question-text {
+  font-size: 15px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.answers-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.answer-btn {
+  padding: 8px 10px;
+  border-radius: 12px;
+  border: 2px solid #e5e7eb;
+  background: #f9fafb;
+  font-size: 14px;
+  cursor: pointer;
+  text-align: center;
+}
+
+.answer-btn.correct {
+  background: #bbf7d0;
+  border-color: #22c55e;
+}
+
+.answer-btn.wrong {
+  background: #fecaca;
+  border-color: #ef4444;
+}
+
+/* OVERLAY START / LEVEL / END */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-content {
+  width: 70%;
+  max-width: 480px;
+  background: #fffaf0;
+  border-radius: 24px;
+  padding: 20px 22px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.primary-btn {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 3px solid #cfae7b;
+  background: #fff6d9;
+  font-size: 14px;
+  font-weight: 600;
+  color: #7b5b3b;
+  cursor: pointer;
+}
+
+/* ===== FINAL QUIZ ===== */
+#final-quiz-input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 1px solid #e5e7eb;
+  font-size: 14px;
+}
+
+#final-quiz-feedback {
+  margin-top: 4px;
+}
+
+#score-text {
+  display: none;
+}
+
+#final-score-text {
+  display: none;
+}
