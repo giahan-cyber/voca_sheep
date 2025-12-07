@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Voca Sheep - 복습장</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: #dbeafe;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .sky {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    .cloud {
+      position: absolute;
+      background: #ffffff;
+      width: 190px;
+      height: 70px;
+      border-radius: 40px;
+      opacity: 0.96;
+      box-shadow:
+        -45px 7px 0 #ffffff,
+        45px 12px 0 #ffffff,
+        0 18px 0 #ffffff;
+      z-index: 0;
+    }
+
+    .cloud-1 { top: 8%;  left: -8%;  transform: scale(1.1); }
+    .cloud-2 { top: 8%;  right: -8%; transform: scale(1.05); }
+    .cloud-3 { top: 30%; right: -2%; transform: scale(0.6); opacity: 0.9; }
+    .cloud-4 { top: 42%; left: -2%;  transform: scale(0.55); opacity: 0.9; }
+    .cloud-5 { bottom: 24%; right: -4%; transform: scale(0.7); opacity: 0.9; }
+    .cloud-6 { bottom: -22%; left: -25%; transform: scale(1.6); }
+    .cloud-7 { bottom: -22%; right: -25%; transform: scale(1.6); }
+
+    .game-screen {
+      position: relative;
+      width: min(414px, 90vw);
+      aspect-ratio: 9 / 16;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.22);
+      background: linear-gradient(#bfe9ff, #fdf6e3);
+      color: #7b5b3b;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .review-wrapper {
+      width: 88%;
+      max-width: 360px;
+      height: 90%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 10px;
+      padding-bottom: 10px;
+    }
+
+    .sheep-cloud {
+      width: 60%;
+      max-width: 220px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto 6px auto;
+      position: relative;
+    }
+
+    .sheep-cloud::before {
+      content: "";
+      position: absolute;
+      inset: 28% 4% 6% 4%;
+      background: #ffffff;
+      border-radius: 50% 55% 60% 50%;
+      box-shadow:
+        -40px 10px 0 #ffffff,
+        40px 15px 0 #ffffff,
+        0 25px 0 #ffffff;
+      opacity: 0.9;
+    }
+
+    .sheep-cloud img {
+      position: absolute;
+      inset: 0;
+      margin: auto;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 1;
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .review-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #55a3d6;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .review-subtitle {
+      font-size: 13px;
+      color: #94714f;
+      margin-bottom: 10px;
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    .content-scroll {
+      flex: 1;
+      width: 100%;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      padding: 10px 12px;
+      overflow-y: auto;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 6px 0 4px 0;
+      color: #7b5b3b;
+    }
+
+    .voca-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .voca-table th,
+    .voca-table td {
+      border: 1px solid #e0c9a7;
+      padding: 4px 3px;
+      text-align: center;
+    }
+
+    .voca-table th {
+      background: #ffeec1;
+      font-weight: 700;
+    }
+
+    .voca-table td:nth-child(2) {
+      font-weight: 600;
+      color: #7b5b3b;
+    }
+
+    .example-item {
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed #e0c9a7;
+      font-size: 12px;
+      line-height: 1.4;
+    }
+
+    .example-en {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .example-ko {
+      color: #8a6747;
+      margin-bottom: 2px;
+    }
+
+    .example-answer {
+      font-size: 11px;
+      color: #555;
+    }
+
+    .back-btn {
+      margin-top: 8px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 3px solid #cfae7b;
+      background: #fff6d9;
+      font-size: 14px;
+      font-weight: 600;
+      color: #7b5b3b;
+      cursor: pointer;
+      box-shadow: 0 4px 0 #cfae7b;
+      letter-spacing: 1px;
+    }
+
+    .back-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 0 #cfae7b;
+      background: #fff1c0;
+    }
+
+    .back-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #cfae7b;
+      background: #ffe8a1;
+    }
+
+    /* ===== LOCK OVERLAY (nếu chưa 클리어) ===== */
+    .lock-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .lock-overlay.hidden {
+      display: none;
+    }
+
+    .lock-box {
+      width: 80%;
+      max-width: 300px;
+      background: #fffaf0;
+      border-radius: 20px;
+      padding: 16px 18px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      color: #7b5b3b;
+    }
+
+    .lock-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .lock-text {
+      font-size: 13px;
+      line-height: 1.5;
+      margin-bottom: 12px;
+    }
+
+    .lock-btn {
+      padding: 8px 14px;
+      border-radius: 14px;
+      border: 3px solid #cfae7b;
+      background: #fff1c0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 3px 0 #cfae7b;
+    }
+
+    .lock-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 #cfae7b;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="sky">
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <div class="cloud cloud-4"></div>
+    <div class="cloud cloud-5"></div>
+    <div class="cloud cloud-6"></div>
+    <div class="cloud cloud-7"></div>
+
+    <div class="game-screen">
+      <!-- LOCK OVERLAY: nếu chưa 클리어 3 레벨 -->
+      <div id="lock-overlay" class="lock-overlay hidden">
+        <div class="lock-box">
+          <div class="lock-title">아직은 비밀이에요 🔒</div>
+          <div class="lock-text">
+            복습장은 세 레벨을 <b>모두 클리어</b>한 후에 열 수 있어요.<br />
+            먼저 게임을 완전히 끝내 볼까요?
+          </div>
+          <button id="lock-back-btn" class="lock-btn">메인으로 돌아가기</button>
+        </div>
+      </div>
+
+      <div class="review-wrapper">
+        <div class="sheep-cloud">
+          <img src="sheep.png" alt="Sheep" />
+        </div>
+
+        <div class="review-title">복습장</div>
+        <div class="review-subtitle">
+          게임에서 배운 단어들을 한눈에 정리했어요.<br />
+          뜻, 유의어, 반의어와 예문으로 다시 복습해 봅시다!
+        </div>
+
+        <div class="content-scroll">
+          <!-- Phần 1: Từ vựng -->
+          <div class="section-title">1. 단어 정리</div>
+          <table class="voca-table">
+            <thead>
+              <tr>
+                <th>단어 (English)</th>
+                <th>뜻 (한국어)</th>
+                <th>유의어</th>
+                <th>반의어</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>convey</td>
+                <td>전달하다</td>
+                <td>transmit</td>
+                <td>retain (보유하다)</td>
+              </tr>
+              <tr>
+                <td>diminish</td>
+                <td>감소하다, 줄이다</td>
+                <td>decrease</td>
+                <td>increase</td>
+              </tr>
+              <tr>
+                <td>inherent</td>
+                <td>내재하는, 본질적인</td>
+                <td>intrinsic</td>
+                <td>external</td>
+              </tr>
+              <tr>
+                <td>accountability</td>
+                <td>책임</td>
+                <td>responsibility</td>
+                <td>irresponsibility</td>
+              </tr>
+              <tr>
+                <td>accompany</td>
+                <td>함께 하다, 동반하다</td>
+                <td>escort</td>
+                <td>leave behind</td>
+              </tr>
+              <tr>
+                <td>contribute</td>
+                <td>기여하다, 원인이 되다</td>
+                <td>conduce</td>
+                <td>hinder (방해하다)</td>
+              </tr>
+              <tr>
+                <td>perceive</td>
+                <td>인식하다</td>
+                <td>recognize</td>
+                <td>overlook (간과하다)</td>
+              </tr>
+              <tr>
+                <td>constrain</td>
+                <td>제약하다, 제한하다</td>
+                <td>confine</td>
+                <td>release</td>
+              </tr>
+              <tr>
+                <td>convention</td>
+                <td>관습, 관례</td>
+                <td>practice (관행)</td>
+                <td>deviation (일탈)</td>
+              </tr>
+              <tr>
+                <td>ultimately</td>
+                <td>궁극적으로</td>
+                <td>eventually (결국)</td>
+                <td>initially (처음에)</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- Phần 2: 예문 복습 -->
+          <div class="section-title">2. 예문 복습</div>
+
+          <div class="example-item">
+  <div class="example-en">
+    1) A simple gesture can often ______ more powerful emotions than a lengthy speech.
+  </div>
+  <div class="example-ko">
+    → 긴 연설보다도 간단한 몸짓이 더 강한 감정을 <b>전달</b>할 때가 있어요.
+  </div>
+  <div class="example-answer">
+    정답: convey (전달하다)<br />
+    Choices: convey, perceive, constrain, contribute
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    2) The intense sunlight will rapidly ______ the color vibrancy of the exterior paint.
+  </div>
+  <div class="example-ko">
+    → 강한 햇빛 때문에 외벽 페인트의 색감이 빠르게 <b>줄어들</b> 수 있어요.
+  </div>
+  <div class="example-answer">
+    정답: diminish (감소하다, 줄이다)<br />
+    Choices: diminish, accompany, perceive, constrain
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    3) The ______ beauty of a diamond comes from its unique crystalline structure formed over millennia.
+  </div>
+  <div class="example-ko">
+    → 다이아몬드의 아름다움은 수천 년에 걸쳐 형성된 <b>내재적</b> 구조에서 비롯돼요.
+  </div>
+  <div class="example-answer">
+    정답: inherent (내재하는, 본질적인)<br />
+    Choices: inherent, conventional, ultimate, perceived
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    4) Without proper ______, employees may lack the motivation to correct their mistakes promptly.
+  </div>
+  <div class="example-ko">
+    → 적절한 <b>책임</b> 체계가 없으면 실수를 빠르게 고치려는 동기가 약해져요.
+  </div>
+  <div class="example-answer">
+    정답: accountability (책임)<br />
+    Choices: accountability, convention, contribution, constraint
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    5) A severe drop in temperature is expected to ______ the arrival of the storm front this evening.
+  </div>
+  <div class="example-ko">
+    → 오늘 저녁 폭풍 전선의 도래를 큰 기온 하강이 <b>동반</b>할 것으로 보여요.
+  </div>
+  <div class="example-answer">
+    정답: accompany (함께 하다, 동반하다)<br />
+    Choices: accompany, diminish, perceive, constrain
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    6) Eating a balanced diet will significantly ______ to improving your overall health.
+  </div>
+  <div class="example-ko">
+    → 균형 잡힌 식단은 전반적인 건강 개선에 크게 <b>기여</b>해요.
+  </div>
+  <div class="example-answer">
+    정답: contribute (기여하다, 원인이 되다)<br />
+    Choices: contribute, convey, perceive, constrain
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    7) How consumers ______ a brand can strongly influence their purchasing decisions.
+  </div>
+  <div class="example-ko">
+    → 소비자가 브랜드를 어떻게 <b>인식</b>하느냐가 구매 결정에 큰 영향을 줘요.
+  </div>
+  <div class="example-answer">
+    정답: perceive (인식하다)<br />
+    Choices: perceive, convey, accompany, ultimately
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    8) Severe time limits can ______ creativity by forcing artists to prioritize speed over quality.
+  </div>
+  <div class="example-ko">
+    → 심한 시간 제약은 속도를 강요해 창의성을 <b>제한</b>할 수 있어요.
+  </div>
+  <div class="example-answer">
+    정답: constrain (제약하다, 제한하다)<br />
+    Choices: constrain, contribute, accompany, perceive
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    9) He deliberately broke with artistic ______ by using unconventional materials in his sculptures.
+  </div>
+  <div class="example-ko">
+    → 그는 조각에 비전통적 재료를 써서 예술적 <b>관습</b>을 의도적으로 깼어요.
+  </div>
+  <div class="example-answer">
+    정답: convention (관습, 관례)<br />
+    Choices: convention, accountability, contribution, constraint
+  </div>
+</div>
+
+<div class="example-item">
+  <div class="example-en">
+    10) Although the team tried many strategies, they ______ relied on their simplest solution.
+  </div>
+  <div class="example-ko">
+    → 여러 전략을 시도했지만 결국 가장 단순한 해법에 <b>궁극적으로</b> 의존했어요.
+  </div>
+  <div class="example-answer">
+    정답: ultimately (궁극적으로)<br />
+    Choices: ultimately, inherently, externally, initially
+  </div>
+</div>
+        </div>
+
+        <button id="back-btn" class="back-btn">메인으로 돌아가기</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const backBtn = document.getElementById("back-btn");
+    const lockOverlay = document.getElementById("lock-overlay");
+    const lockBackBtn = document.getElementById("lock-back-btn");
+
+    // kiểm tra đã 클리어 3 레벨 chưa
+    const cleared = localStorage.getItem("sheepGameCleared") === "true";
+
+    if (!cleared) {
+      // chưa clear → hiện overlay khóa
+      lockOverlay.classList.remove("hidden");
+    }
+
+    backBtn.addEventListener("click", () => {
+      window.location.href = "menu.html";
+    });
+
+    lockBackBtn.addEventListener("click", () => {
+      window.location.href = "menu.html";
+    });
+  </script>
+</body>
+</html>

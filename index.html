@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sheep on Clouds - 인트로</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(#87cefa, #ffffff);
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.6s ease;
+    }
+
+    .hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ===== SPLASH / INTRO ===== */
+
+    #splash {
+      background: linear-gradient(#87cefa 0%, #cdefff 50%, #9ad27c 100%);
+      color: #fff;
+    }
+
+    .logo {
+      font-size: 2.6rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+      margin-bottom: 0.25rem;
+    }
+
+    .dev-name {
+      font-size: 0.95rem;
+      opacity: 0.9;
+      margin-bottom: 1.5rem;
+    }
+
+    .scene {
+      position: relative;
+      width: 90vw;
+      max-width: 700px;
+      height: 260px;
+      border-radius: 24px;
+      background: linear-gradient(#87cefa 0%, #cdefff 55%, #9ad27c 56%, #78b45b 100%);
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 150%;
+      height: 35%;
+      background: radial-gradient(circle at 20% 0, #a7e37d 0, #78b45b 55%, #5b8c41 100%);
+      transform: translateX(-10%);
+    }
+
+    .cloud {
+      position: absolute;
+      width: 80px;
+      height: 40px;
+      background: #ffffff;
+      border-radius: 40px;
+      box-shadow:
+        -25px 5px 0 0 #ffffff,
+        25px 5px 0 0 #ffffff;
+      opacity: 0.9;
+    }
+
+    .cloud-1 {
+      top: 15%;
+      left: 10%;
+      animation: cloud-drift 10s linear infinite;
+    }
+
+    .cloud-2 {
+      top: 8%;
+      right: 5%;
+      transform: scale(1.2);
+      animation: cloud-drift 14s linear infinite reverse;
+    }
+
+    .cloud-3 {
+      top: 28%;
+      right: 35%;
+      transform: scale(0.9);
+      animation: cloud-drift 12s linear infinite;
+    }
+
+    @keyframes cloud-drift {
+      0% { transform: translateX(0) scale(1); }
+      50% { transform: translateX(20px) scale(1.03); }
+      100% { transform: translateX(0) scale(1); }
+    }
+
+    /* CỪU ĐEN LÔNG TRẮNG */
+
+    /* ===== CỪU ĐEN LÔNG TRẮNG – ĐẦU & CHÂN ĐÚNG HƯỚNG ===== */
+
+    .sheep {
+      position: absolute;
+      bottom: 16%;    /* vị trí trong scene */
+      left: 10%;
+      width: 100px;   /* thân cừu */
+      height: 70px;
+      background: #ffffff;
+      border-radius: 50px;
+      box-shadow:
+        0 -8px 0 #ffffff,
+        -18px -4px 0 #ffffff,
+        18px -6px 0 #ffffff;
+      box-sizing: border-box;
+      border: 2px solid #f0e5d4;
+      animation: sheep-journey 4s ease-in-out forwards;
+    }
+
+    /* ĐẦU CỪU – MÀU ĐEN, Ở BÊN PHẢI THÂN */
+    .sheep::before {
+      content: "";
+      position: absolute;
+      width: 46px;
+      height: 42px;
+      background: #241c1a;   /* đen nâu */
+      border-radius: 50px;
+      right: -20px;          /* đầu sang bên phải */
+      top: 16px;
+      box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.25);
+    }
+
+    /* TAI CỪU – MÀU ĐEN, 2 BÊN ĐẦU */
+    .sheep::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 18px;
+      background: #241c1a;
+      border-radius: 12px;
+      right: 0px;
+      top: 4px;
+      box-shadow: -18px 0 0 #241c1a;
+    }
+
+    /* MẮT – TRÒNG TRẮNG, ĐỒNG TỬ ĐEN */
+    /* MẮT – ĐẶT HẲN VỀ PHÍA TRƯỚC ĐẦU (BÊN PHẢI) */
+    .sheep-eye {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #ffffff;
+      border-radius: 50%;
+      top: 24px;
+
+      /* đẩy toàn bộ mắt ra phía trước đầu (xa thân cừu hơn) */
+      right: -14px;
+    }
+
+    /* Đồng tử nhìn thẳng (hơi lệch nhẹ về giữa) */
+    .sheep-eye::before {
+      content: "";
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #1a1513;
+      border-radius: 50%;
+      top: 3px;
+
+      /* 2px để đồng tử gần giữa, không dính sát mép trái => nhìn thẳng hơn */
+      left: 2px;
+    }
+
+    /* MIỆNG – CŨNG Ở PHÍA TRƯỚC ĐẦU */
+    .sheep-mouth {
+      position: absolute;
+      width: 18px;
+      height: 10px;
+      border-radius: 0 0 18px 18px;
+      border-bottom: 2px solid #f8c0b0;
+      border-left: 2px solid transparent;
+      border-right: 2px solid transparent;
+      bottom: 8px;
+
+      /* kéo miệng ra phía trước, trùng “hướng” với mắt */
+      right: -6px;
+    }
+
+    /* CHÂN – Ở DƯỚI THÂN, MÀU ĐEN */
+    .sheep-leg {
+      position: absolute;
+      width: 8px;
+      height: 24px;
+      background: #241c1a;
+      bottom: -16px;         /* thấp hơn thân => giống đứng trên đất */
+      left: 24px;
+      border-radius: 0 0 4px 4px;
+      box-shadow: 26px 0 0 #241c1a;
+      animation: leg-walk 0.4s linear infinite;
+    }
+
+    /* ANIMATION DI CHUYỂN – ĐI TỪ TRÁI QUA PHẢI, BAY LÊN MÂY NHẸ NHÀNG */
+    @keyframes sheep-journey {
+      0% {
+        transform: translate(0, 0) scale(1);
+      }
+      35% {
+        transform: translate(90px, -5px) scale(1.02);
+      }
+      70% {
+        transform: translate(210px, -50px) scale(1.05);
+      }
+      100% {
+        transform: translate(260px, -70px) scale(1.05);
+      }
+    }
+
+    .intro-text {
+      margin-top: 1.4rem;
+      max-width: 520px;
+      text-align: center;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #1e2a35;
+      padding: 0 1rem;
+      animation: text-fade 3s ease forwards;
+    }
+
+    @keyframes text-fade {
+      0% { opacity: 0; transform: translateY(10px); }
+      20% { opacity: 1; transform: translateY(0); }
+      100% { opacity: 1; }
+    }
+
+    /* ===== MAIN MENU ===== */
+
+    #menu {
+      background: linear-gradient(#aee2ff 0%, #f9fbff 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      color: #2b3a46;
+      opacity: 0;
+    }
+
+    #menu.visible {
+      opacity: 1;
+    }
+
+    .menu-title {
+      font-size: 2.4rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .menu-subtitle {
+      font-size: 0.95rem;
+      opacity: 0.8;
+      margin-bottom: 1.2rem;
+      text-align: center;
+    }
+
+    .menu-card {
+      padding: 2rem 2.5rem;
+      border-radius: 24px;
+      background: #ffffffec;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.9rem;
+      min-width: min(80vw, 420px);
+    }
+
+    .menu-btn {
+      width: 100%;
+      padding: 0.7rem 1.2rem;
+      border-radius: 999px;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      background: #ffe8b5;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.2s ease;
+    }
+
+    .menu-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+      background: #ffefc9;
+    }
+
+    .menu-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 4px 9px rgba(0, 0, 0, 0.18);
+    }
+
+    .menu-note {
+      font-size: 0.85rem;
+      opacity: 0.7;
+      text-align: center;
+      margin-top: 0.5rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- INTRO / SPLASH -->
+  <section id="splash" class="screen">
+    <div class="logo">SHEEP ON CLOUDS</div>
+    <div class="dev-name">by Group 2</div>
+
+    <div class="scene">
+      <div class="cloud cloud-1"></div>
+      <div class="cloud cloud-2"></div>
+      <div class="cloud cloud-3"></div>
+
+      <div class="sheep">
+        <div class="sheep-eye"></div>
+        <div class="sheep-mouth"></div>
+        <div class="sheep-leg"></div>
+      </div>
+
+      <div class="ground"></div>
+    </div>
+
+    <p class="intro-text">
+      어느 맑은 날, 작은 양 한 마리가 풀을 먹으러 나섰다가
+      솜사탕처럼 포근한 구름을 쫓아가다 보니
+      어느새 하늘 위에서 길을 잃고 말았어요.
+      그날부터 양은 다시 땅으로 돌아가기 위한 여행을 시작했답니다.
+      우리 모두 함께 이 작은 양이 집으로 돌아갈 수 있도록 도와줄까요?
+    </p>
+    <button onclick="window.location.href='menu/menu.html'" style="margin-top: 1.2rem; padding: 0.5rem 1.2rem; border-radius: 999px; border: none; background: #ffefc0; font-weight: 600; cursor: pointer;">
+  바로 시작하기
+</button>
+  </section>
+
+  <!-- MAIN MENU -->
+  <section id="menu" class="screen hidden">
+    <div class="menu-title">SHEEP ON CLOUDS</div>
+    <div class="menu-subtitle">구름 사이에서 길을 잃은 작은 양</div>
+
+    <div class="menu-card">
+      <button class="menu-btn">시작하기</button>
+      <button class="menu-btn">이어하기</button>
+      <button class="menu-btn">설정</button>
+      <button class="menu-btn">나가기</button>
+      <p class="menu-note">(데모 메뉴 – 나중에 실제 게임과 연결할 수 있어요.)</p>
+    </div>
+  </section>
+
+  <script>
+    setTimeout(function () {
+      window.location.href = "menu/menu.html"; // sau 10s tự sang menu
+    }, 10000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <title>구름 위에 길 잃은 양 - 단어 게임</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game-container" class="game-container">
+    <!-- Thanh trạng thái / story -->
+    <div id="story-bar" class="status-bar">
+  <div id="progress-text" class="status-pill">레벨 1 - 문제 1/1</div>
+  <div id="score-text" class="status-pill">점수: 0</div>
+  <div id="message-text" class="status-pill message-pill">
+    양이 땅으로 내려갈 수 있도록 ‘시작하기’를 눌러 주세요!
+  </div>
+
+  <!-- 🔥 Nút Home -->
+  <button
+  id="home-btn"
+  class="home-btn"
+  aria-label="메인 화면으로"
+>
+  🏠
+</button>
+</div>
+
+    <!-- Khu vực cảnh trên: cừu + mây + thang -->
+    <div id="scene" class="scene scene-level-1">
+      <!-- Nền mây -->
+      <div id="clouds-bg">
+        <div class="scene-cloud sc1"></div>
+        <div class="scene-cloud sc2"></div>
+        <div class="scene-cloud sc3"></div>
+        <div class="scene-cloud sc4"></div>
+        <div class="scene-cloud sc5"></div>
+      </div>
+
+      <!-- ✈️ Layer máy bay (chỉ hiện ở Level 2) -->
+      <div id="plane-layer" class="fx-layer hidden">
+        <div class="plane plane-1">✈️</div>
+        <div class="plane plane-2">✈️</div>
+      </div>
+
+      <!-- 🐦 Layer chim (chỉ hiện ở Level 3) -->
+      <div id="bird-layer" class="fx-layer hidden">
+        <div class="bird bird-1">🐦</div>
+        <div class="bird bird-2">🐦</div>
+      </div>
+
+      <!-- Cừu -->
+      <div id="sheep-layer">
+        <img id="sheep" src="gamesheep.png" alt="양" />
+      </div>
+
+      <!-- Thang -->
+      <img
+        id="ladder"
+        src="ladder.png"
+        alt="사다리"
+        class="hidden"
+      />
+    </div>
+
+    <!-- Khu câu hỏi: nằm dưới -->
+    <div id="game-area">
+      <div id="question-card">
+        <div id="question-title">문제</div>
+        <div id="question-text"></div>
+
+        <!-- Multiple choice -->
+        <div id="options-container" class="answers-grid hidden"></div>
+
+        <!-- (hiện chưa dùng input) -->
+        <div id="input-container" class="hidden">
+          <input
+            type="text"
+            id="answer-input"
+            placeholder="정답을 입력해 주세요..."
+          />
+          <button id="submit-answer-btn">제출하기</button>
+        </div>
+
+        <div id="feedback" class="feedback"></div>
+      </div>
+    </div>
+
+    <!-- Màn hình bắt đầu -->
+    <div id="start-screen" class="overlay">
+      <div class="overlay-content">
+        <h1>구름 위에 길 잃은 양</h1>
+        <p>
+          영어 단어 문제를 풀어서 양이 구름 길을 하나씩 내려오도록 도와 주세요.
+          모든 레벨을 깨면 양이 사다리를 타고 땅으로 내려갈 수 있어요.
+        </p>
+        <button id="start-btn" class="primary-btn">시작하기</button>
+      </div>
+    </div>
+
+    <!-- Màn hoàn thành 1 level (nhưng chưa xong game) -->
+    <div id="level-screen" class="overlay hidden">
+      <div class="overlay-content">
+        <h1>레벨 완료!</h1>
+        <p id="level-result-text"></p>
+        <button id="next-level-btn" class="primary-btn">다음 레벨</button>
+      </div>
+    </div>
+
+    <!-- Màn hoàn thành tất cả level -->
+    <div id="end-screen" class="overlay hidden">
+  <div class="overlay-content">
+    <h1>게임 완료!</h1>
+    <p id="final-score-text"></p>
+    <p>사다리가 나타났어요. 이제 양이 안전하게 땅으로 내려갈 수 있어요!</p>
+    <div style="margin-top: 8px; display: flex; gap: 8px; justify-content: center;">
+      <button id="restart-btn" class="primary-btn">다시 하기</button>
+      <button
+        id="to-menu-btn"
+        class="primary-btn"
+        onclick="window.location.href='../menu/menu.html'"
+      >
+        메인으로 돌아가기
+      </button>
+    </div>
+  </div>
+</div>
+
+
+    <!-- 🔥 Màn quiz cuối cùng trước khi về 메뉴 -->
+    <div id="final-quiz-screen" class="overlay hidden">
+      <div class="overlay-content">
+        <h1>마지막 퀴즈!</h1>
+        <p id="final-quiz-text">
+          숨은 글자를 채워서 단어를 완성해 보세요.
+        </p>
+        <input
+          type="text"
+          id="final-quiz-input"
+          placeholder="단어를 모두 입력해 주세요 (예: compassion)"
+        />
+        <div id="final-quiz-feedback" class="feedback"></div>
+        <button id="final-quiz-submit" class="primary-btn">제출하기</button>
+      </div>
+    </div>
+  <script src="script.js"></script>
+</body>
+</html>
